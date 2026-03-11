@@ -1,0 +1,95 @@
+/* ================================
+   CafeBot — Button Styles
+   ================================ */
+
+/* Base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s, background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.btn:hover  { filter: brightness(1.1); transform: translateY(-2px); }
+.btn:active { filter: brightness(0.95); transform: translateY(0); }
+.btn:disabled, .btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---- Variants ---- */
+
+/* Primary — основной CTA */
+.btn-primary {
+  background: #6b3a2a;
+  color: #ffffff;
+}
+.btn-primary:hover { background: #7d4533; }
+
+/* Secondary — второстепенное действие */
+.btn-secondary {
+  background: transparent;
+  color: #6b3a2a;
+  border-color: #6b3a2a;
+}
+.btn-secondary:hover {
+  background: #6b3a2a;
+  color: #ffffff;
+}
+
+/* Telegram — открыть бота */
+.btn-tg {
+  background: #2aabee;
+  color: #ffffff;
+}
+.btn-tg:hover { background: #1a9bde; }
+
+/* Ghost — лёгкая кнопка на тёмном фоне */
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Danger — отмена заказа и т.п. */
+.btn-danger {
+  background: #c0392b;
+  color: #ffffff;
+}
+.btn-danger:hover { background: #a93226; }
+
+/* Success — подтверждение */
+.btn-success {
+  background: #27ae60;
+  color: #ffffff;
+}
+.btn-success:hover { background: #1e8449; }
+
+/* ---- Sizes ---- */
+
+.btn-sm {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: 1rem 2.4rem;
+  font-size: 1.1rem;
+}
+
+/* Full width */
+.btn-block {
+  width: 100%;
+}

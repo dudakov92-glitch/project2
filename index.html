@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CafeBot — кофе без очереди</title>
+  <link rel="stylesheet" href="styles/buttons.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:      #3b1f0e;
+      --espresso:   #6b3a2a;
+      --latte:      #c8a07a;
+      --cream:      #f5efe6;
+      --white:      #ffffff;
+      --tg-blue:    #2aabee;
+      --text:       #2b1a0e;
+      --muted:      #7a6050;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--brown);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      height: 56px;
+    }
+    .nav-logo {
+      color: var(--cream);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--latte); }
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-left: 1.5rem;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--brown) 0%, var(--espresso) 100%);
+      color: var(--white);
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+    }
+    .hero-emoji { font-size: 4rem; display: block; margin-bottom: 1.2rem; }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--latte); }
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.85;
+      max-width: 480px;
+      margin: 0 auto 2.2rem;
+    }
+    .btn-tg svg { width: 22px; height: 22px; fill: currentColor; }
+
+    /* HOW IT WORKS */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 2.8rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .step {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(59,31,14,0.07);
+    }
+    .step-icon { font-size: 2.4rem; display: block; margin-bottom: 0.8rem; }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    /* FEATURES */
+    .features-bg { background: var(--white); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .feature {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: var(--cream);
+    }
+    .feature-icon { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+    .feature h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .feature p { font-size: 0.85rem; color: var(--muted); }
+
+    /* LOYALTY */
+    .loyalty-card {
+      background: linear-gradient(135deg, var(--brown), var(--espresso));
+      color: var(--white);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .loyalty-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .loyalty-card p { opacity: 0.85; margin-bottom: 2rem; }
+    .stamps {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .stamp {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .stamp.filled { background: var(--latte); border-color: var(--latte); }
+    .stamp.free {
+      background: #ffd700;
+      border-color: #ffd700;
+      font-size: 1.1rem;
+    }
+    .stamps-label {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--espresso);
+      color: var(--white);
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .cta h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .cta p { opacity: 0.8; margin-bottom: 2rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 480px) {
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cafe<span>Bot</span></div>
+  <div>
+    <a href="#how">Как работает</a>
+    <a href="#features">Возможности</a>
+    <a href="#loyalty">Лояльность</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-emoji">☕</span>
+  <h1>Кофе готов,<br><span>когда ты приходишь</span></h1>
+  <p>Заказывай в Telegram, выбирай время и забирай без очереди. Всё просто.</p>
+  <a class="btn btn-tg" href="#">
+    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.793 13.99l-2.979-.924c-.647-.202-.66-.647.136-.956l11.57-4.461c.537-.194 1.006.131.374.572z"/></svg>
+    Открыть бота в Telegram
+  </a>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <h2 class="section-title">Как это работает</h2>
+  <p class="section-sub">Три шага — и кофе ждёт тебя</p>
+  <div class="steps">
+    <div class="step">
+      <span class="step-icon">📋</span>
+      <h3>Выбери напиток</h3>
+      <p>Открой меню, настрой молоко, объём и сироп под себя</p>
+    </div>
+    <div class="step">
+      <span class="step-icon">🕐</span>
+      <h3>Укажи время</h3>
+      <p>Выбери удобный слот — бариста начнёт готовить заранее</p>
+    </div>
+    <div class="step">
+      <span class="step-icon">🚀</span>
+      <h3>Забери готовое</h3>
+      <p>Получи уведомление и приходи — очередь не нужна</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-bg">
+  <section class="section" id="features">
+    <h2 class="section-title">Возможности</h2>
+    <p class="section-sub">Всё что нужно — в одном боте</p>
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">🗂</span>
+        <div>
+          <h4>Полное меню</h4>
+          <p>Фото, описание, цены. Легко найти любимый напиток</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✏️</span>
+        <div>
+          <h4>Кастомизация</h4>
+          <p>Молоко, сироп, объём, температура — всё по вкусу</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔔</span>
+        <div>
+          <h4>Уведомление о готовности</h4>
+          <p>Бот напишет когда заказ готов — не нужно спрашивать</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔁</span>
+        <div>
+          <h4>История заказов</h4>
+          <p>Повтори любимый заказ в один клик</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">⏰</span>
+        <div>
+          <h4>Выбор времени</h4>
+          <p>Слоты по 15 минут — заказ будет готов точно к нужному времени</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🎁</span>
+        <div>
+          <h4>Программа лояльности</h4>
+          <p>Каждый пятый кофе — бесплатно. Автоматически</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOYALTY -->
+<section class="section" id="loyalty">
+  <h2 class="section-title">Программа лояльности</h2>
+  <p class="section-sub">Пей кофе — получай кофе</p>
+  <div class="loyalty-card">
+    <h3>Каждый 5-й кофе бесплатно</h3>
+    <p>Штамп начисляется автоматически с каждым заказом. Никаких карточек.</p>
+    <div class="stamps">
+      <div class="stamp filled">☕</div>
+      <div class="stamp filled">☕</div>
+      <div class="stamp filled">☕</div>
+      <div class="stamp filled">☕</div>
+      <div class="stamp free">🎉</div>
+    </div>
+    <p class="stamps-label">4 оплаченных — и пятый за наш счёт</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Попробуй прямо сейчас</h2>
+  <p>Первый заказ займёт меньше минуты</p>
+  <a class="btn btn-tg" href="#">
+    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.793 13.99l-2.979-.924c-.647-.202-.66-.647.136-.956l11.57-4.461c.537-.194 1.006.131.374.572z"/></svg>
+    Открыть бота в Telegram
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© <span id="year"></span> CafeBot &nbsp;·&nbsp; Сделано с ☕</p>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</footer>
+
+</body>
+</html>
